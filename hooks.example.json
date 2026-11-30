@@ -1,0 +1,18 @@
+{
+  "prevent-idle-sleep": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "exec /Users/you/.gemini/config/scripts/prevent-idle-sleep.sh pre",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "exec /Users/you/.gemini/config/scripts/prevent-idle-sleep.sh stop",
+        "timeout": 5
+      }
+    ]
+  }
+}
