@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Microsoft YaHei&#x27;, &#x27;Segoe UI&#x27;, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="369" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="500" y="38" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">Hook 如何让 Mac 保持唤醒</text>
+<g transform="translate(0,20)">
+<rect x="30" y="130" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="125.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">一轮任务开始</text>
+<text x="125.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">PreInvocation hook</text>
+<rect x="260" y="130" width="220" height="62" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="370.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#953800">caffeinate -i</text>
+<text x="370.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">所有会话共用一个</text>
+<rect x="520" y="130" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="615.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">这一轮结束</text>
+<text x="615.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">Stop hook</text>
+<rect x="770" y="70" width="205" height="62" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="872.5" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">保持唤醒</text>
+<text x="872.5" y="116" text-anchor="middle" font-size="12.5" fill="#57606a">后台任务还在运行</text>
+<rect x="770" y="190" width="205" height="62" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="872.5" y="216" text-anchor="middle" font-size="15" font-weight="600" fill="#116329">释放</text>
+<text x="872.5" y="236" text-anchor="middle" font-size="12.5" fill="#57606a">最后一个会话已结束</text>
+<path d="M223,161 L257,161" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M483,161 L517,161" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M713,153 L767,104" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M713,169 L767,218" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M872.5,68 L872.5,56 L370,56 L370,126" stroke="#54aeff" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<rect x="488.0" y="47" width="266.0" height="18" fill="#ffffff"/>
+<text x="621" y="61" text-anchor="middle" font-size="12" fill="#0a3069">下一轮继续用同一个 caffeinate</text>
+<rect x="30" y="272" width="940" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="500" y="299" text-anchor="middle" font-size="13" fill="#1f2328"><tspan font-weight="600">兜底：</tspan>Antigravity 进程退出时 caffeinate 随之退出，最长存活 1 小时；任务持续运行时每 30 分钟续期</text>
+<text x="500" y="337" text-anchor="middle" font-size="12" fill="#57606a">屏幕照常熄灭；合上盖子仍会睡眠；在 AgentHub 里运行的 agy 会话由 AgentHub 负责，这里跳过。</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="369" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="500" y="38" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">How the hook keeps a Mac awake</text>
+<g transform="translate(0,20)">
+<rect x="30" y="130" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="125.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Agent turn starts</text>
+<text x="125.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">PreInvocation hook</text>
+<rect x="260" y="130" width="220" height="62" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="370.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#953800">caffeinate -i</text>
+<text x="370.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">one for all conversations</text>
+<rect x="520" y="130" width="190" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="615.0" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Turn ends</text>
+<text x="615.0" y="176" text-anchor="middle" font-size="12.5" fill="#57606a">Stop hook</text>
+<rect x="770" y="70" width="205" height="62" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="872.5" y="96" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">Keep awake</text>
+<text x="872.5" y="116" text-anchor="middle" font-size="12.5" fill="#57606a">background tasks still running</text>
+<rect x="770" y="190" width="205" height="62" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="872.5" y="216" text-anchor="middle" font-size="15" font-weight="600" fill="#116329">Release</text>
+<text x="872.5" y="236" text-anchor="middle" font-size="12.5" fill="#57606a">last conversation finished</text>
+<path d="M223,161 L257,161" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M483,161 L517,161" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M713,153 L767,104" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M713,169 L767,218" stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M872.5,68 L872.5,56 L370,56 L370,126" stroke="#54aeff" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+<rect x="489.0" y="47" width="264.0" height="18" fill="#ffffff"/>
+<text x="621" y="61" text-anchor="middle" font-size="12" fill="#0a3069">the next turn reuses the same caffeinate</text>
+<rect x="30" y="272" width="940" height="44" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="500" y="299" text-anchor="middle" font-size="13" fill="#1f2328"><tspan font-weight="600">Safety net: </tspan>caffeinate exits with the Antigravity process and after 1 hour at most, renewed every 30 minutes while turns keep running</text>
+<text x="500" y="337" text-anchor="middle" font-size="12" fill="#57606a">The display can still sleep. Closing the lid still sleeps the Mac. agy sessions inside AgentHub are skipped.</text>
+</g>
+</svg>
