@@ -27,6 +27,19 @@ run_hook() {
   OUT=$(cat "$TMP_OUT")
 }
 
+# The hook skips agy sessions running under AgentHub, so Test 10 only passes
+# when this test is not started from inside AgentHub.
+p=$$
+while [ "${p:-0}" -gt 1 ]; do
+  case "$(/bin/ps -p "$p" -o comm= 2>/dev/null)" in
+    *AgentHub.app*|*JustSessions*)
+      echo "Run this test from a terminal outside AgentHub." >&2
+      exit 2
+      ;;
+  esac
+  p=$(/bin/ps -p "$p" -o ppid= 2>/dev/null | tr -d ' ')
+done
+
 echo "=== Test 1: PreInvocation cold start (conv-1) + JSON injection defense ==="
 T0=$(python3 -c 'import time; print(int(time.time()*1000))')
 run_hook pre '{"conversationId":"conv-1","lastUserInput":"{\"conversationId\":\"fake\",\"fullyIdle\":false}"}'

@@ -1,14 +1,14 @@
 #!/bin/sh
 # Antigravity lifecycle hook: prevent macOS idle sleep ONLY while agent turns are active.
-# Mirrors Codex's prevent_idle_sleep behavior (caffeinate -i: blocks idle system sleep, allows display sleep).
+# Uses caffeinate -i: blocks idle system sleep, allows display sleep.
 # Design goals:
 #   - Zero polling, zero background daemon (only native macOS /usr/bin/caffeinate while active)
-#   - Minimal CPU (~2-3ms per hook via pure /bin/sh + single native /usr/bin/jq call)
+#   - Minimal CPU: pure /bin/sh plus one /usr/bin/jq call per hook
 #   - Minimal disk I/O (PreInvocation fast-path performs 0 disk writes and 0 extra spawns)
 #   - Multi-conversation ref-counting + respects fullyIdle for async background tasks
 #   - Skips agy CLI sessions launched inside AgentHub (which handles sleep prevention itself),
 #     while still covering Antigravity App, Antigravity IDE, and standalone terminal agy sessions
-#   - Automatic kernel-level cleanup (-w HOST_PID + -t TTL) if the host process exits abnormally
+#   - Automatic cleanup (caffeinate -w HOST_PID -t TTL) if the host process exits abnormally
 
 EVENT="${1:-}"
 TTL_SECONDS=3600
